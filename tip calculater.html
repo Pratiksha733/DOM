@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tip Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <box>
+        <h1>Tip Calculator</h1>
+        <input type="number" id="amount" placeholder="Enter bill amount">
+        <button id="calculate">Calculate Tip</button>
+        <output></output>
+    </box>
+    <script>
+        let btn = document.querySelector('#calculate');
+        let output = document.querySelector('output');
+        btn.addEventListener("click", calculateTip);
+
+        function calculateTip() {
+            let amt = Number(document.querySelector('#amount').value);
+            let tip = amt * 0.15;
+            let total = amt + tip;
+            output.textContent = `Tip: ${tip.toFixed(2)}, Total: ${total.toFixed(2)}`;
+        }
+    </script>
+
+</body>
+
+</html>
